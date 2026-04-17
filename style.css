@@ -1127,7 +1127,429 @@
             color: var(--gold-light);
         }
 
+        
+        /* Main Header Container */
+        .about-header {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* Architectural Grid Overlay Effect */
+        .about-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--shadow) 1px, transparent 1px),
+                linear-gradient(90deg, var(--shadow) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Gold Decorative Slant */
+        .about-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 15px;
+            background: var(--gold-primary);
+            transform: skewY(-2deg);
+            transform-origin: bottom right;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Content Wrapper */
+        .header-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Heading Style */
+        .header-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        /* Highlighting "Construction" word in Gold */
+        .header-content h1 span {
+            color: var(--gold-primary);
+            display: block;
+            font-size: 4rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Gold Divider Line */
+        .gold-divider {
+            width: 80px;
+            height: 5px;
+            background: var(--gold-primary);
+            margin: 20px auto;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .gold-divider::before, .gold-divider::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 30px;
+            height: 5px;
+            background: var(--gold-light);
+        }
+        .gold-divider::before { left: -40px; }
+        .gold-divider::after { right: -40px; }
+
+        /* Subtext Style */
+        .header-content p {
+            font-size: 1.2rem;
+            color: var(--off-white);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .premium-wcu {
+            background-color: var(--off-white);
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 20px; /* Space for 320px mobile */
+        }
+
+        /* Section Header */
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem; color: var(--dark-blue); margin-top: 10px; font-weight: 700;
+        }
+        .section-header .line {
+            width: 70px; height: 4px; background: var(--gold-gradient);
+            margin: 15px auto; border-radius: 10px;
+        }
+
+        /* --- FIXED GRID SYSTEM --- */
+        .wcu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Default 4 columns */
+            gap: 20px;
+        }
+
+        /* Premium Card Design */
+        .wcu-card {
+            background: var(--light-blue);
+            padding: 35px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.6s forwards ease-out;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animation delays for smooth entry */
+        .wcu-card:nth-child(1) { animation-delay: 0.1s; }
+        .wcu-card:nth-child(2) { animation-delay: 0.2s; }
+        .wcu-card:nth-child(3) { animation-delay: 0.3s; }
+        .wcu-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .wcu-card:hover {
+            transform: translateY(-10px);
+            background: var(--dark-blue);
+        }
+
+        /* Icon Styling */
+        .icon-wrapper {
+            width: 65px; height: 65px;
+            background: var(--off-white);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: #D4A017;
+            margin: 0 auto 20px;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .wcu-card:hover .icon-wrapper {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .wcu-card h3 {
+            font-size: 1.2rem; color: var(--gold-primary); margin-bottom: 12px; transition: 0.4s;
+        }
+        .wcu-card p {
+            font-size: 0.85rem; color: var(--white); line-height: 1.6; transition: 0.4s;
+        }
+
+        .wcu-card:hover h3 { color: var(--off-white); }
+        .wcu-card:hover p { color: rgba(255, 255, 255, 0.9); }
+
+        /* Floating Animation */
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+* Base Styles for Content */
+.contact-hero-modern, .contact-form-section {
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.contact-hero-modern {
+    position: relative;
+    height: 60vh;
+    min-height: 400px;
+    background: url('https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 15px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(31, 58, 95, 0.85), rgba(31, 58, 95, 0.7));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.top-tag {
+    color: var(--gold-primary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 2.2rem;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.hero-content h1 span {
+    color: var(--gold-light);
+}
+
+.hero-content p {
+    font-size: 1rem;
+    margin-top: 15px;
+    opacity: 0.9;
+    max-width: 500px;
+}
+
+/* Mouse Scroll Animation */
+.mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid var(--white);
+    border-radius: 20px;
+    margin: 25px auto 0;
+    position: relative;
+}
+
+.mouse::before {
+    content: '';
+    width: 4px;
+    height: 8px;
+    background: var(--gold-primary);
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    animation: mouseScroll 2s infinite;
+}
+
+@keyframes mouseScroll {
+    0% { opacity: 1; top: 20%; }
+    100% { opacity: 0; top: 60%; }
+}
+
+/* ==========================================
+   FORM SECTION (WITH ALIGNMENT FIXES)
+   ========================================== */
+.contact-form-section {
+    background: var(--off-white);
+    padding: 0 15px 80px;
+    margin-top: -80px; /* Overlap Effect */
+}
+
+.form-container-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.compact-info-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.c-info-box {
+    background: var(--white);
+    padding: 10px 18px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+.c-info-box i { color: var(--gold-primary); }
+
+/* Form Box Design */
+.attractive-form-box {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 35px 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border-bottom: 6px solid var(--gold-primary);
+}
+
+.form-header { text-align: center; margin-bottom: 30px; }
+.form-header i { font-size: 2.2rem; color: var(--gold-primary); margin-bottom: 10px; }
+.form-header h2 { font-size: 1.5rem; color: var(--dark-blue); }
+
+/* Inputs Uniformity Fix */
+.form-input-box {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-input-box input, 
+.form-input-box textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #ececec;
+    border-radius: 8px;
+    background: #f9f9f9;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box; /* IMPORTANT: Fixes width alignment */
+    display: block;
+}
+
+.form-input-box textarea {
+    resize: none;
+}
+
+.form-input-box input:focus, 
+.form-input-box textarea:focus {
+    border-color: var(--gold-primary);
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(212, 160, 23, 0.1);
+}
+
+/* Submit Button */
+.premium-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s;
+    font-size: 1rem;
+}
+
+.premium-btn:hover {
+    background: var(--gold-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(31, 58, 95, 0.2);
+}
+        
+        /* R
           /* Responsive Design (Optimized for 320px) */
+              @media (max-width: 1024px) {
+            .wcu-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        }
         @media screen and (max-width: 992px) {
             header {
                 padding: 0 4%;
@@ -1196,10 +1618,15 @@
             }
         }
 
+
         @media screen and (max-width: 768px) {
               .menu-toggle {
         display: block;
     }
+                .premium-wcu { padding: 50px 0; }
+            .section-header h2 { font-size: 1.8rem; }
+.input-grid { grid-template-columns: 1fr; gap: 0; }
+    .hero-content h1 { font-size: 1.8rem; }
 
     .nav-links {
         position: fixed; /* Absolute ki jagah Fixed use karein taaki scroll par bhi dikhe */
@@ -1301,6 +1728,18 @@
             .cta-content h2 {
                 font-size: 2rem;
             }
+             .about-header {
+                height: 350px;
+            }
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            .header-content h1 span {
+                font-size: 3rem;
+            }
+            .header-content p {
+                font-size: 1.1rem;
+            }
         }
           @media (max-width: 600px) {
             .about-section {
@@ -1372,6 +1811,30 @@
                 padding: 14px 20px;
                 font-size: 1rem;
             }
+             .about-header {
+                height: 300px;
+            }
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            .header-content h1 span {
+                font-size: 2.5rem;
+            }
+            .header-content p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            .gold-divider {
+                width: 50px;
+            }
+            .gold-divider::before, .gold-divider::after {
+                width: 20px;
+            }
+            
+            .wcu-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 25px; }
+            .wcu-card { padding: 30px 15px; }
+            .section-header h2 { font-size: 1.6rem; }
         }
 
         @media (max-width: 320px) {
@@ -1424,4 +1887,35 @@
             .footer-col h3 { font-size: 1.1rem; }
             .footer-links a, .contact-detail div p { font-size: 0.85rem; }
             .footer-bottom { font-size: 0.75rem; }
+              .header-content h1 {
+                font-size: 1.8rem;
+            }
+            .header-content h1 span {
+                font-size: 2.2rem;
+            }
+            .about-header {
+                height: auto;
+                padding: 60px 0;
+            }
+            .container { padding: 0 15px; }
+            .section-header h2 { font-size: 1.4rem; }
+            .wcu-card { padding: 25px 10px; }
+            .icon-wrapper { width: 55px; height: 55px; font-size: 1.5rem; }
+            .wcu-card h3 { font-size: 1.1rem; }
+            .contact-hero-modern { min-height: 350px; }
+    .hero-content h1 { font-size: 1.5rem; }
+    
+    .compact-info-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .c-info-box { width: 100%; justify-content: center; }
+    
+    .attractive-form-box { padding: 25px 15px; }
+    
+    .form-header h2 { font-size: 1.3rem; }
+    
+    .premium-btn { font-size: 0.9rem; }
         }
